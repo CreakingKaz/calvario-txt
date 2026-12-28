@@ -35,7 +35,12 @@ float cieloEstrellas = 1.0;
 const float CIELO_TAU = 6.28318531;
 // Centro del agujero negro (sur, a 38 grados de altura) y radio de su sombra, en radianes.
 const vec3 CIELO_AGUJERO = vec3(0.0, 0.61588, 0.78784);
-const float CIELO_RADIO = 0.075;
+const float CIELO_RADIO = 0.098;
+// Ejes del agujero en la pantalla, derecha y arriba, ya ladeados con el disco.
+const vec3 CIELO_DERECHA = vec3(-0.9703, -0.1906, 0.1490);
+const vec3 CIELO_ARRIBA = vec3(-0.2419, 0.7644, -0.5976);
+// Hacia donde mira la cara de arriba del disco, en esos ejes: lo vemos casi de canto, 9 grados desde arriba.
+const vec3 CIELO_CARA = vec3(0.0, 0.98769, -0.15643);
 
 uvec3 cieloMezcla(uvec3 v) {
     v = v * 1664525u + 1013904223u;
@@ -153,24 +158,82 @@ vec3 cieloNebulosa(vec3 d, float tiempo, out float banda) {
     return c * (1.0 - 0.72 * polvo);
 }
 
-// p: posicion en radios de la sombra. rgb = luz del disco, a = cuanto tapa lo de detras.
-vec4 cieloDisco(float r, vec2 plano, float dentro, float fuera, float tiempo) {
-    float forma = smoothstep(dentro, dentro + 0.25, r) * (1.0 - smoothstep(fuera * 0.55, fuera, r));
+// Un punto del disco, en radios del agujero (r va de 2.6 a 11.5). rgb = luz, a = cuanto tapa lo de detras.
+vec4 cieloDisco(vec3 punto, vec3 rayo, bool detalle, float pixel, float tiempo) {
+    float r = length(punto);
+    float forma = smoothstep(2.6, 3.3, r) * (1.0 - smoothstep(6.0, 11.5, r));
     if (forma <= 0.0) return vec4(0.0);
+    vec3 fondo = cross(vec3(1.0, 0.0, 0.0), CIELO_CARA);
+    vec2 u = vec2(punto.x, dot(punto, fondo)) / r;
     // El gas de dentro gira mas rapido. Dos capas que se relevan cada 10 s: nunca se enrosca del todo.
-    float gas = 0.0;
-    for (int i = 0; i < 2; i++) {
-        float fase = fract(tiempo / 10.0 + 0.5 * float(i));
-        float giro = -(fase - 0.5) * 9.0 / (r * sqrt(r));
-        float cs = cos(giro), sn = sin(giro);
-        vec2 u = mat2(cs, sn, -sn, cs) * plano / r;
-        gas += (1.0 - abs(2.0 * fase - 1.0)) * cieloRuido(vec3(u * 2.2, r * 5.0 + 11.0 * float(i)));
+    float gas = 0.45;
+    if (detalle) {
+        // Cuanto disco entra en un pixel: donde se ve de canto los hilos finos se borran, para que no salgan dientes.
+        float junto = pixel * (0.3 + abs(u.y) / max(abs(dot(rayo, CIELO_CARA)), 0.05));
+        float grueso = 0.62 * (1.0 - smoothstep(0.25, 0.8, junto * 2.1));
+        float fino = 0.38 * (1.0 - smoothstep(0.25, 0.8, junto * 6.0));
+        gas = 0.0;
+        for (int i = 0; i < 2; i++) {
+            float fase = fract(tiempo / 10.0 + 0.5 * float(i));
+            float giro = (fase - 0.5) * 34.0 / (r * sqrt(r));
+            float cs = cos(giro), sn = sin(giro);
+            vec2 w = mat2(cs, sn, -sn, cs) * u;
+            float hilos = 0.5 + grueso * (cieloRuido(vec3(w * 1.7, r * 2.1 + 19.0 * float(i))) - 0.5)
+                        + fino * (cieloRuido(vec3(w * 3.6, r * 6.0 + 41.0 * float(i))) - 0.5);
+            gas += (1.0 - abs(2.0 * fase - 1.0)) * hilos;
+        }
     }
-    float calor = clamp(1.0 - (r - dentro) / (fuera - dentro), 0.0, 1.0);
-    float luz = forma * (0.25 + 1.35 * gas * gas) * (0.35 + 1.5 * calor * calor);
-    vec3 color = mix(vec3(0.85, 0.20, 0.16), vec3(1.0, 0.50, 0.16), smoothstep(0.05, 0.45, calor));
-    color = mix(color, vec3(1.0, 0.90, 0.70), smoothstep(0.45, 1.0, calor));
-    return vec4(color * luz, clamp(forma * (0.35 + gas), 0.0, 1.0));
+    gas = smoothstep(0.22, 0.78, gas);
+    float calor = clamp((11.5 - r) / 8.5, 0.0, 1.0);
+    // El lado que viene hacia nosotros brilla mas y mas blanco; el que se va, menos y mas rojo.
+    vec3 corre = normalize(cross(CIELO_CARA, punto)) * sqrt(0.5 / r);
+    float g = 1.0 / (1.0 + 1.1 * dot(corre, rayo));
+    float t = calor * g;
+    vec3 color = mix(vec3(0.62, 0.10, 0.30), vec3(1.0, 0.36, 0.10), smoothstep(0.10, 0.50, t));
+    color = mix(color, vec3(1.0, 0.80, 0.48), smoothstep(0.45, 0.95, t));
+    color = mix(color, vec3(1.0, 0.96, 0.92), smoothstep(1.00, 1.50, t));
+    float luz = forma * (0.05 + 1.25 * gas * gas) * (0.22 + 2.6 * calor * calor * calor) * g * g;
+    return vec4(color * luz, forma * clamp(0.30 + 0.85 * gas, 0.0, 0.97));
+}
+
+// Sigue el rayo de luz mientras la gravedad lo dobla, y junta el disco cada vez que lo cruza: de ahi salen solos el
+// arco de arriba, el de abajo y el anillo fino. p: posicion en la pantalla, en radios de la sombra.
+// luz.rgb = lo que brilla, luz.a = cuanto se ve lo de detras, sale = hacia donde termina yendo el rayo.
+void cieloGravedad(vec2 p, float pixel, float tiempo, out vec4 luz, out vec3 sale) {
+    vec3 x = vec3(p * 2.598, -14.0);
+    vec3 v = vec3(0.0, 0.0, 1.0);
+    vec3 m = cross(x, v);
+    float h2 = dot(m, m);
+    float alto = dot(x, CIELO_CARA);
+    int cruces = 0;
+    float bruma = 0.0;
+    luz = vec4(0.0, 0.0, 0.0, 1.0);
+    for (int i = 0; i < 56; i++) {
+        float r2 = dot(x, x);
+        if (r2 < 1.0) {
+            luz.a = 0.0;
+            break;
+        }
+        if (r2 > 215.0 && x.z > 0.0) break;
+        float r = sqrt(r2);
+        float dt = clamp(0.16 * (r - 0.6), 0.07, 1.3);
+        vec3 medio = x + v * dt * 0.5;
+        float q = dot(medio, medio);
+        v += medio * (-1.5 * h2 * dt / (q * q * sqrt(q)));
+        vec3 y = medio + v * dt * 0.5;
+        float altoY = dot(y, CIELO_CARA);
+        bruma += luz.a * dt * exp(-abs(altoY) * 1.6) / (1.0 + 0.06 * r2 * r);
+        if (alto * altoY < 0.0 && cruces < 3) {
+            vec4 disco = cieloDisco(mix(x, y, alto / (alto - altoY)), normalize(v), cruces < 2, pixel, tiempo);
+            luz.rgb += disco.rgb * luz.a;
+            luz.a *= 1.0 - disco.a;
+            cruces++;
+        }
+        x = y;
+        alto = altoY;
+    }
+    luz.rgb += vec3(1.0, 0.42, 0.20) * bruma * 0.06;
+    sale = normalize(v);
 }
 
 vec3 cieloApagaestrellas(vec3 direccion, float tiempo) {
@@ -178,59 +241,54 @@ vec3 cieloApagaestrellas(vec3 direccion, float tiempo) {
     vec3 paso = fwidth(d);
     float pixel = clamp(length(paso) * 0.75, 0.0003, 0.004);
 
-    // El agujero negro dobla la luz de lo que tiene detras.
-    float cerca = dot(d, CIELO_AGUJERO);
-    float r = 100.0;
+    // El agujero negro: dobla la luz de lo que tiene detras y puede taparlo del todo.
+    vec4 agujero = vec4(0.0, 0.0, 0.0, 1.0);
     vec3 lejos = d;
-    if (cerca > 0.7) {
-        vec3 lado = d - CIELO_AGUJERO * cerca;
-        r = length(lado) / CIELO_RADIO;
-        float dobla = 2.4 / max(r * r, 0.5) * (1.0 - smoothstep(4.0, 8.0, r));
-        lejos = normalize(d - lado * dobla);
+    float cerca = dot(d, CIELO_AGUJERO);
+    if (cerca > 0.8) {
+        vec2 p = vec2(dot(d, CIELO_DERECHA), dot(d, CIELO_ARRIBA)) / CIELO_RADIO;
+        float r = length(p);
+        if (r < 5.4) {
+            float borde = pixel / CIELO_RADIO;
+            float orilla = 1.0 - smoothstep(3.4, 5.3, r);
+            vec3 sale;
+            cieloGravedad(p, borde * 2.598, tiempo, agujero, sale);
+            agujero.rgb *= 1.0 - smoothstep(4.6, 5.4, r);
+            agujero.a = mix(1.0, agujero.a, 1.0 - smoothstep(4.6, 5.4, r));
+            // Alrededor el cielo se oscurece un poco, para que el disco resalte. Pegado a la
+            // sombra se apaga: ahi entra el cielo entero en un par de pixeles y seria puro ruido.
+            agujero.a *= smoothstep(1.0 - borde, 1.0 + borde, r) * mix(0.45, 1.0, smoothstep(1.5, 5.2, r))
+                * smoothstep(1.02, 1.25, r);
+            // El anillo de luz pegado a la sombra, y su resplandor.
+            float ancho = max(0.014, borde * 0.8);
+            float late = 0.92 + 0.08 * sin(CIELO_TAU * tiempo / 6.0);
+            float anillo = exp(-pow((r - 1.012) / ancho, 2.0));
+            agujero.rgb += vec3(1.0, 0.84, 0.62) * anillo * 1.1 * late * (1.0 - 0.45 * p.x / max(r, 0.01));
+            agujero.rgb += vec3(0.85, 0.26, 0.22) * 0.22 * late * exp(-max(r - 1.0, 0.0) * 1.3) * step(1.0, r) * orilla;
+            vec3 dobla = CIELO_DERECHA * sale.x + CIELO_ARRIBA * sale.y + CIELO_AGUJERO * (sale.z - 1.0);
+            lejos = normalize(d + dobla * orilla);
+        }
     }
 
-    // Toda la boveda da una vuelta cada 20 minutos.
-    float giro = CIELO_TAU * tiempo / 1200.0;
-    float cs = cos(giro), sn = sin(giro);
-    vec3 b = vec3(cs * lejos.x + sn * lejos.z, lejos.y, cs * lejos.z - sn * lejos.x);
-
-    float banda;
-    vec3 c = cieloNebulosa(b, tiempo, banda);
-    if (cieloEstrellas > 0.0) {
-        vec3 puntos = cieloCapa(b, 110.0, 0.30 + 0.45 * banda, 0.0011, pixel, tiempo) * 0.75;
-        puntos += cieloCapa(b, 47.0, 0.45, 0.0016, pixel, tiempo);
-        puntos += cieloCapa(b, 13.0, 0.40, 0.0027, pixel, tiempo) * 1.5;
-        puntos += cieloFugaz(d, pixel, tiempo);
-        c += puntos * cieloEstrellas;
+    vec3 c = vec3(0.0);
+    // Donde el agujero tapa todo no hace falta calcular el cielo.
+    if (agujero.a > 0.004) {
+        // Toda la boveda da una vuelta cada 20 minutos.
+        float giro = CIELO_TAU * tiempo / 1200.0;
+        float cs = cos(giro), sn = sin(giro);
+        vec3 b = vec3(cs * lejos.x + sn * lejos.z, lejos.y, cs * lejos.z - sn * lejos.x);
+        float banda;
+        c = cieloNebulosa(b, tiempo, banda);
+        if (cieloEstrellas > 0.0) {
+            vec3 puntos = cieloCapa(b, 110.0, 0.30 + 0.45 * banda, 0.0011, pixel, tiempo) * 0.75;
+            puntos += cieloCapa(b, 47.0, 0.45, 0.0016, pixel, tiempo);
+            puntos += cieloCapa(b, 13.0, 0.40, 0.0027, pixel, tiempo) * 1.5;
+            puntos += cieloFugaz(d, pixel, tiempo);
+            c += puntos * cieloEstrellas;
+        }
+        c *= agujero.a;
     }
-
-    if (r < 7.0) {
-        // Ejes del dibujo, con el disco un poco ladeado.
-        vec3 ejeX = vec3(-1.0, 0.0, 0.0);
-        vec3 ejeY = cross(CIELO_AGUJERO, ejeX);
-        ejeY *= sign(ejeY.y);
-        vec2 p = vec2(dot(d, ejeX), dot(d, ejeY)) / CIELO_RADIO;
-        p = vec2(0.970 * p.x - 0.242 * p.y, 0.242 * p.x + 0.970 * p.y);
-        float borde = pixel / CIELO_RADIO;
-
-        c += vec3(0.62, 0.20, 0.22) * 0.55 * exp(-max(r - 1.0, 0.0) * 1.5) * (1.0 - smoothstep(4.0, 7.0, r));
-        // La parte de atras del disco, que la gravedad levanta por encima y por debajo de la sombra.
-        float arriba = smoothstep(-0.6, 0.8, p.y);
-        vec4 arco = cieloDisco(r, p, 1.02, mix(1.45, 2.15, arriba), tiempo);
-        c = mix(c, arco.rgb, arco.a * 0.8) + arco.rgb * 0.35;
-        // La sombra y su anillo de luz.
-        c *= smoothstep(1.0 - borde, 1.0 + borde, r);
-        float ancho = max(0.030, borde);
-        c += vec3(1.0, 0.86, 0.62) * exp(-pow((r - 1.045) / ancho, 2.0));
-        // El disco visto casi de canto: por delante de la sombra, y por detras tapado por ella.
-        vec2 plano = vec2(p.x, p.y / 0.16);
-        float rd = length(plano);
-        float delante = p.y < 0.0 ? 1.0 : smoothstep(1.0 - borde, 1.0 + borde, r);
-        vec4 disco = cieloDisco(rd, plano, 1.25, 4.3, tiempo) * delante;
-        // El lado que viene hacia nosotros brilla mas.
-        disco.rgb *= 1.0 - 0.13 * p.x;
-        c = mix(c, disco.rgb, disco.a) + disco.rgb * 0.45;
-    }
+    c += agujero.rgb;
 
     // Suaviza los blancos y rompe las franjas de los degradados.
     c = 1.0 - exp(-c * 1.35);

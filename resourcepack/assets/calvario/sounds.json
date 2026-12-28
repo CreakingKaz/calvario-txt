@@ -1,4 +1,20 @@
 {
+ "apagaestrellas.combate": {
+  "sounds": [
+   {
+    "name": "calvario:apagaestrellas/combate",
+    "stream": true
+   }
+  ]
+ },
+ "apagaestrellas.llegada": {
+  "sounds": [
+   {
+    "name": "calvario:apagaestrellas/llegada",
+    "stream": true
+   }
+  ]
+ },
  "barbaazul.combate": {
   "sounds": [
    {

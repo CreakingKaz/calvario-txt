@@ -1,0 +1,49 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/rol_admin.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue310"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/rol_moderador.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue311"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/rol_vip.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue312"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/rol_bufon.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue313"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/rol_miembro.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue314"
+   ]
+  }
+ ]
+}

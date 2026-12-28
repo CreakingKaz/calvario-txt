@@ -1,0 +1,16 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/planeta_jade.png",
+   "height": 96,
+   "ascent": 48,
+   "chars": [
+    "\ue4a0\ue4a1\ue4a2\ue4a3\ue4a4\ue4a5\ue4a6\ue4a7",
+    "\ue4a8\ue4a9\ue4aa\ue4ab\ue4ac\ue4ad\ue4ae\ue4af",
+    "\ue4b0\ue4b1\ue4b2\ue4b3\ue4b4\ue4b5\ue4b6\ue4b7",
+    "\ue4b8\ue4b9\ue4ba\ue4bb\ue4bc\ue4bd\ue4be\ue4bf"
+   ]
+  }
+ ]
+}

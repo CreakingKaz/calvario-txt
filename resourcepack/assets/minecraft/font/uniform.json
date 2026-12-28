@@ -1,0 +1,22 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/musica.png",
+   "height": 12,
+   "ascent": 10,
+   "chars": [
+    "\ue100"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/sonidos.png",
+   "height": 12,
+   "ascent": 10,
+   "chars": [
+    "\ue101"
+   ]
+  }
+ ]
+}

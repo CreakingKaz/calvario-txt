@@ -1,0 +1,18 @@
+{
+ "barbaazul.combate": {
+  "sounds": [
+   {
+    "name": "calvario:barbaazul/combate",
+    "stream": true
+   }
+  ]
+ },
+ "barbaazul.llegada": {
+  "sounds": [
+   {
+    "name": "calvario:barbaazul/llegada",
+    "stream": true
+   }
+  ]
+ }
+}

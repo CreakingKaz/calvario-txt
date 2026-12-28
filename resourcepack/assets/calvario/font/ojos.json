@@ -1,0 +1,67 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado1.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue200"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado2.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue201"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado3.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue202"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado4.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue203"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado5.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue204"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado6.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue205"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/parpado7.png",
+   "height": 384,
+   "ascent": 189,
+   "chars": [
+    "\ue206"
+   ]
+  }
+ ]
+}

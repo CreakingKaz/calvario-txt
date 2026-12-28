@@ -14,5 +14,29 @@
     "stream": true
    }
   ]
+ },
+ "lobby.cancion-2": {
+  "sounds": [
+   {
+    "name": "calvario:lobby/cancion-2",
+    "stream": true
+   }
+  ]
+ },
+ "lobby.cancion-3": {
+  "sounds": [
+   {
+    "name": "calvario:lobby/cancion-3",
+    "stream": true
+   }
+  ]
+ },
+ "lobby.cancion": {
+  "sounds": [
+   {
+    "name": "calvario:lobby/cancion",
+    "stream": true
+   }
+  ]
  }
 }

@@ -31,6 +31,30 @@
    }
   ]
  },
+ "bestiaalada.combate": {
+  "sounds": [
+   {
+    "name": "calvario:bestiaalada/combate",
+    "stream": true
+   }
+  ]
+ },
+ "devoraarena.combate": {
+  "sounds": [
+   {
+    "name": "calvario:devoraarena/combate",
+    "stream": true
+   }
+  ]
+ },
+ "glob.combate": {
+  "sounds": [
+   {
+    "name": "calvario:glob/combate",
+    "stream": true
+   }
+  ]
+ },
  "lobby.cancion-2": {
   "sounds": [
    {
@@ -51,6 +75,14 @@
   "sounds": [
    {
     "name": "calvario:lobby/cancion",
+    "stream": true
+   }
+  ]
+ },
+ "meduza.combate": {
+  "sounds": [
+   {
+    "name": "calvario:meduza/combate",
     "stream": true
    }
   ]

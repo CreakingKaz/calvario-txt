@@ -1,26 +1,87 @@
 {
-  "model": {
-    "type": "minecraft:condition",
-    "property": "minecraft:has_component",
-    "component": "minecraft:custom_model_data",
-    "on_true": {
+ "model": {
+  "type": "minecraft:condition",
+  "property": "minecraft:has_component",
+  "component": "minecraft:custom_model_data",
+  "on_true": {
+   "type": "minecraft:select",
+   "property": "minecraft:custom_model_data",
+   "index": 0,
+   "cases": [
+    {
+     "when": "basico",
+     "model": {
       "type": "minecraft:model",
-      "model": "calvario:item/grimorio",
+      "model": "calvario:item/grimorio_basico",
       "tints": [
-        {
-          "type": "minecraft:custom_model_data",
-          "index": 0,
-          "default": [
-            0.6,
-            0.42,
-            0.24
-          ]
-        }
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": [
+         0.6,
+         0.42,
+         0.24
+        ]
+       }
       ]
+     }
     },
-    "on_false": {
+    {
+     "when": "intermedio",
+     "model": {
       "type": "minecraft:model",
-      "model": "minecraft:item/book"
+      "model": "calvario:item/grimorio_intermedio",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": [
+         0.6,
+         0.42,
+         0.24
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "when": "avanzado",
+     "model": {
+      "type": "minecraft:model",
+      "model": "calvario:item/grimorio_avanzado",
+      "tints": [
+       {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": [
+         0.6,
+         0.42,
+         0.24
+        ]
+       }
+      ]
+     }
     }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "calvario:item/grimorio_basico",
+    "tints": [
+     {
+      "type": "minecraft:custom_model_data",
+      "index": 0,
+      "default": [
+       0.6,
+       0.42,
+       0.24
+      ]
+     }
+    ]
+   }
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/book"
   }
+ }
 }

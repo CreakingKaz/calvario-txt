@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "calvario:item/grimorio",
-    "layer1": "calvario:item/grimorio_detalles"
-  }
-}

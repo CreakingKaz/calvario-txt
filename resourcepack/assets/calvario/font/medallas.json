@@ -1,0 +1,238 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_primera_run.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue400"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_peregrino.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue401"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_devoto.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue402"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_calvario.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue403"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_leyenda.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue404"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_cazador.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue405"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_verdugo.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue406"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_mano_dura.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue407"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_punta_de_lanza.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue408"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_martir.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue409"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_siete_vidas.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_buena_compania.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_dificil.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_masacre.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_divino.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_barbaazul.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue40f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_apagaestrellas.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue410"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_devoraarena.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue411"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_bestia_alada.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue412"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_escuadron_glob.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue413"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_meduza.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue414"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_craneo_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue415"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_craneo_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue416"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_craneo_3.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue417"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_craneo_4.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue418"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "calvario:font/medalla_craneo_5.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue419"
+   ]
+  }
+ ]
+}

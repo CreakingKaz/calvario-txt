@@ -4,7 +4,7 @@ name: Publicar texture pack
 on:
   push:
     branches: [main]
-    paths: ['resourcepack/**', 'version.txt', '.github/workflows/publicar.yml']
+    paths: ['resourcepack/**', 'resourcepack-sin-cielo/**', 'version.txt', '.github/workflows/publicar.yml']
   workflow_dispatch:
 
 permissions:
@@ -29,17 +29,23 @@ jobs:
           test -f resourcepack/pack.mcmeta
           # Cada publicación lleva su propia etiqueta, aunque se repita la versión: así cambia la url y el plugin lo nota.
           TAG="v$VERSION-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
-          ZIP="$RUNNER_TEMP/calvario-pack-$VERSION.zip"
+          test -f resourcepack-sin-cielo/pack.mcmeta
+          # El plugin reconoce el pack sin cielo por el «sin-cielo» del nombre: no cambiarlo.
+          ZIP="$RUNNER_TEMP/calvario-pack.zip"
+          SIN="$RUNNER_TEMP/calvario-sin-cielo.zip"
           (cd resourcepack && zip -qrX "$ZIP" .)
-          # gh sube el zip antes de hacer visible el Release.
-          gh release create "$TAG" "$ZIP" --target "$GITHUB_SHA" --latest --title "Texture pack $VERSION" --notes "Texture pack de Calvario $VERSION."
-          # Los anteriores se borran solo si el nuevo ya es el último y tiene su zip.
+          cp -r resourcepack "$RUNNER_TEMP/sin-cielo"
+          cp -r resourcepack-sin-cielo/. "$RUNNER_TEMP/sin-cielo/"
+          (cd "$RUNNER_TEMP/sin-cielo" && zip -qrX "$SIN" .)
+          # gh sube los dos zip antes de hacer visible el Release.
+          gh release create "$TAG" "$ZIP" "$SIN" --target "$GITHUB_SHA" --latest --title "Texture pack $VERSION" --notes "Texture pack de Calvario $VERSION."
+          # Los anteriores se borran solo si el nuevo ya es el último y tiene sus dos zip.
           for i in 1 2 3 4 5; do
             ULTIMO="$(gh api "repos/$GH_REPO/releases/latest" --jq '.tag_name + " " + ([.assets[] | select(.state == "uploaded")] | length | tostring)')"
-            [ "$ULTIMO" = "$TAG 1" ] && break
+            [ "$ULTIMO" = "$TAG 2" ] && break
             sleep 3
           done
-          [ "$ULTIMO" = "$TAG 1" ] || { echo "El nuevo no quedó como último ($ULTIMO). No se borra ninguno."; exit 1; }
+          [ "$ULTIMO" = "$TAG 2" ] || { echo "El nuevo no quedó como último ($ULTIMO). No se borra ninguno."; exit 1; }
           gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r viejo; do
             [ "$viejo" = "$TAG" ] || gh release delete "$viejo" --yes --cleanup-tag
           done

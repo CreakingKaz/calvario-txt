@@ -1,0 +1,13 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "calvario:font/corazon_dorado.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue300"
+   ]
+  }
+ ]
+}
